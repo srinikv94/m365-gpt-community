@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:m365gpt:investigation:evidence:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+    },
+    "caseId": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+    },
+    "kind": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/kind"
+    },
+    "status": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/status"
+    },
+    "sampleId": {
+      "anyOf": [
+        {
+          "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "synthetic_fixture"
+        },
+        "environment": {
+          "enum": [
+            "exchange_online",
+            "exchange_onprem",
+            "operator",
+            "unknown"
+          ]
+        },
+        "attribution": {
+          "enum": [
+            "artifact_record",
+            "user_reported"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "environment",
+        "attribution"
+      ]
+    },
+    "observedAt": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/timestamp"
+    },
+    "collectedAt": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/timestamp"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "$ref": "urn:m365gpt:investigation:common:1#/$defs/timestamp"
+        },
+        "end": {
+          "$ref": "urn:m365gpt:investigation:common:1#/$defs/timestamp"
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "filters",
+        "completeness"
+      ]
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "permission_denied",
+                "timeout",
+                "unsupported",
+                "not_configured"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ]
+        }
+      ]
+    },
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "caseId",
+    "kind",
+    "status",
+    "sampleId",
+    "source",
+    "observedAt",
+    "collectedAt",
+    "scope",
+    "contentHash",
+    "error",
+    "data"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "available"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "operator_report"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "scopeKnown": {
+                      "type": "boolean"
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10000,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "scopeKnown",
+                    "description"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "ndr"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "messageId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "\\S"
+                    },
+                    "enhancedStatus": {
+                      "type": "string",
+                      "pattern": "^[245]\\.\\d{1,3}\\.\\d{1,3}$"
+                    },
+                    "generatingHost": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 253,
+                      "pattern": "\\S"
+                    },
+                    "failureBoundary": {
+                      "enum": [
+                        "remote",
+                        "internal",
+                        "unknown"
+                      ]
+                    },
+                    "excerpt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10000,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "messageId",
+                    "enhancedStatus",
+                    "generatingHost",
+                    "failureBoundary",
+                    "excerpt"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "message_trace"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "messageId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "\\S"
+                    },
+                    "deliveryStatus": {
+                      "enum": [
+                        "rejected",
+                        "delivered",
+                        "pending",
+                        "unknown"
+                      ]
+                    },
+                    "failureBoundary": {
+                      "enum": [
+                        "remote",
+                        "internal",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "messageId",
+                    "deliveryStatus",
+                    "failureBoundary"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "service_health"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "\\S"
+                    },
+                    "advisoryId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "\\S"
+                    },
+                    "summary": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "service",
+                    "advisoryId",
+                    "summary"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "data": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "ndr",
+              "message_trace"
+            ]
+          },
+          "status": {
+            "const": "available"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sampleId": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          }
+        }
+      }
+    }
+  ]
+}

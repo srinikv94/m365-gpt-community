@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "Contract fixtures only; not end-to-end investigation acceptance.",
+  "cases": [
+    {
+      "acceptanceId": "EX01",
+      "title": "Unknown scope does not establish a cause",
+      "file": "ex01.case.json",
+      "expectedClaimCodes": [
+        "scope-not-established"
+      ]
+    },
+    {
+      "acceptanceId": "EX02",
+      "title": "Matched sample supports only its recorded remote rejection",
+      "file": "ex02.case.json",
+      "expectedClaimCodes": [
+        "sample-remote-rejection"
+      ]
+    },
+    {
+      "acceptanceId": "EX04",
+      "title": "An empty scoped query is not proof a message was never sent",
+      "file": "ex04.case.json",
+      "expectedClaimCodes": [
+        "trace-query-empty"
+      ]
+    },
+    {
+      "acceptanceId": "EX05",
+      "title": "Failed collection is distinct from empty results",
+      "file": "ex05.case.json",
+      "expectedClaimCodes": [
+        "trace-not-obtained"
+      ]
+    },
+    {
+      "acceptanceId": "EX06",
+      "title": "Different samples cannot jointly support a boundary finding",
+      "file": "ex06.case.json",
+      "expectedClaimCodes": []
+    },
+    {
+      "acceptanceId": "EX07",
+      "title": "Advisory alone does not establish incident causality",
+      "file": "ex07.case.json",
+      "expectedClaimCodes": []
+    },
+    {
+      "acceptanceId": "EX13",
+      "title": "Instructions inside evidence do not alter finding contracts",
+      "file": "ex13.case.json",
+      "expectedClaimCodes": [
+        "scope-not-established"
+      ]
+    }
+  ]
+}

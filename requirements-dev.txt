@@ -1,0 +1,2 @@
+# Offline investigation-contract tests; no dependency added to the static app.
+jsonschema==4.26.0

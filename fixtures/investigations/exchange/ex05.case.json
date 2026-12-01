@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "case-ex05",
+  "mode": "practice",
+  "workload": "exchange",
+  "topology": "cloud_only",
+  "status": "investigating",
+  "pack": {
+    "id": "exchange-external-mail",
+    "version": "0.1.0"
+  },
+  "revision": 1,
+  "createdAt": "2026-12-01T08:00:00Z",
+  "updatedAt": "2026-12-01T10:00:00Z",
+  "evidence": [
+    {
+      "schemaVersion": 1,
+      "id": "trace-one",
+      "caseId": "case-ex05",
+      "kind": "message_trace",
+      "status": "failed",
+      "sampleId": "sample-one",
+      "source": {
+        "type": "synthetic_fixture",
+        "environment": "exchange_online",
+        "attribution": "artifact_record"
+      },
+      "observedAt": "2026-12-01T09:10:00Z",
+      "collectedAt": "2026-12-01T09:30:00Z",
+      "scope": {
+        "start": "2026-12-01T09:00:00Z",
+        "end": "2026-12-01T09:59:59Z",
+        "filters": [
+          "Synthetic sample only"
+        ],
+        "completeness": "complete"
+      },
+      "contentHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "error": {
+        "code": "permission_denied",
+        "detail": "Synthetic diagnostic lacked permission."
+      },
+      "data": null
+    }
+  ],
+  "observations": [
+    {
+      "id": "trace-state",
+      "evidenceId": "trace-one",
+      "field": "/status",
+      "value": "failed",
+      "quality": "usable"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-one",
+      "ruleId": "trace-failed",
+      "claimCode": "trace-not-obtained",
+      "claimType": "insufficient_evidence",
+      "statement": "The trace diagnostic failed; its failure provides no evidence about message delivery.",
+      "support": [
+        "trace-state"
+      ],
+      "counterevidence": [],
+      "missingRequirements": [
+        "Resolve the diagnostic failure or obtain equivalent authorized evidence."
+      ],
+      "sourceIds": [
+        "exchange-trace-doc"
+      ]
+    }
+  ]
+}

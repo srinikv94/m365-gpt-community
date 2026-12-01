@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "case-ex07",
+  "mode": "practice",
+  "workload": "exchange",
+  "topology": "cloud_only",
+  "status": "investigating",
+  "pack": {
+    "id": "exchange-external-mail",
+    "version": "0.1.0"
+  },
+  "revision": 1,
+  "createdAt": "2026-12-01T08:00:00Z",
+  "updatedAt": "2026-12-01T10:00:00Z",
+  "evidence": [
+    {
+      "schemaVersion": 1,
+      "id": "health-one",
+      "caseId": "case-ex07",
+      "kind": "service_health",
+      "status": "available",
+      "sampleId": null,
+      "source": {
+        "type": "synthetic_fixture",
+        "environment": "exchange_online",
+        "attribution": "artifact_record"
+      },
+      "observedAt": "2026-12-01T09:10:00Z",
+      "collectedAt": "2026-12-01T09:30:00Z",
+      "scope": {
+        "start": "2026-12-01T09:00:00Z",
+        "end": "2026-12-01T09:59:59Z",
+        "filters": [
+          "Synthetic sample only"
+        ],
+        "completeness": "complete"
+      },
+      "contentHash": "dfde5a34129c2242bf6fa857aa3c59b259ec740ca01f2e20df71f1d125d23d10",
+      "error": null,
+      "data": {
+        "service": "Exchange Online",
+        "advisoryId": "synthetic-ex-advisory",
+        "summary": "Synthetic advisory; no matching delivery evidence."
+      }
+    }
+  ],
+  "observations": [],
+  "findings": []
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "case-ex04",
+  "mode": "practice",
+  "workload": "exchange",
+  "topology": "cloud_only",
+  "status": "investigating",
+  "pack": {
+    "id": "exchange-external-mail",
+    "version": "0.1.0"
+  },
+  "revision": 1,
+  "createdAt": "2026-12-01T08:00:00Z",
+  "updatedAt": "2026-12-01T10:00:00Z",
+  "evidence": [
+    {
+      "schemaVersion": 1,
+      "id": "trace-one",
+      "caseId": "case-ex04",
+      "kind": "message_trace",
+      "status": "empty",
+      "sampleId": "sample-one",
+      "source": {
+        "type": "synthetic_fixture",
+        "environment": "exchange_online",
+        "attribution": "artifact_record"
+      },
+      "observedAt": "2026-12-01T09:10:00Z",
+      "collectedAt": "2026-12-01T09:30:00Z",
+      "scope": {
+        "start": "2026-12-01T09:00:00Z",
+        "end": "2026-12-01T09:59:59Z",
+        "filters": [
+          "Synthetic sample only"
+        ],
+        "completeness": "partial"
+      },
+      "contentHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "error": null,
+      "data": null
+    }
+  ],
+  "observations": [
+    {
+      "id": "trace-state",
+      "evidenceId": "trace-one",
+      "field": "/status",
+      "value": "empty",
+      "quality": "usable"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-one",
+      "ruleId": "trace-empty",
+      "claimCode": "trace-query-empty",
+      "claimType": "insufficient_evidence",
+      "statement": "The supplied trace query returned no rows within its recorded scope; this does not establish that the message was never sent.",
+      "support": [
+        "trace-state"
+      ],
+      "counterevidence": [],
+      "missingRequirements": [
+        "Verify the query interval, filters and relevant message path."
+      ],
+      "sourceIds": [
+        "exchange-trace-doc"
+      ]
+    }
+  ]
+}

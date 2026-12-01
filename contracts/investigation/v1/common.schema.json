@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:m365gpt:investigation:common:1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "\\S"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "utc-date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "kind": {
+      "enum": [
+        "operator_report",
+        "ndr",
+        "message_trace",
+        "service_health"
+      ]
+    },
+    "status": {
+      "enum": [
+        "available",
+        "empty",
+        "failed",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "claimType": {
+      "enum": [
+        "observed_fact",
+        "supported_hypothesis",
+        "insufficient_evidence"
+      ]
+    },
+    "primitive": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "field": {
+      "type": "string",
+      "pattern": "^/(?:status|data/[A-Za-z][A-Za-z0-9]*)$"
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://learn\\.microsoft\\.com/[A-Za-z0-9/?=&._%#~+:-]+$",
+          "maxLength": 2000
+        },
+        "reviewedOn": {
+          "type": "string",
+          "format": "calendar-date"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "reviewedOn"
+      ]
+    }
+  }
+}

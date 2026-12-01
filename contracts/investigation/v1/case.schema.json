@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:m365gpt:investigation:case:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+    },
+    "mode": {
+      "const": "practice"
+    },
+    "workload": {
+      "const": "exchange"
+    },
+    "topology": {
+      "enum": [
+        "cloud_only",
+        "hybrid",
+        "unknown"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "investigating",
+        "waiting_for_evidence",
+        "ready_for_handoff"
+      ]
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+        },
+        "version": {
+          "$ref": "urn:m365gpt:investigation:common:1#/$defs/version"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/timestamp"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:m365gpt:investigation:evidence:1"
+      },
+      "minItems": 0,
+      "maxItems": 30
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          },
+          "evidenceId": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          },
+          "field": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/field"
+          },
+          "value": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/primitive"
+          },
+          "quality": {
+            "enum": [
+              "usable",
+              "disputed",
+              "withdrawn"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "evidenceId",
+          "field",
+          "value",
+          "quality"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          },
+          "ruleId": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          },
+          "claimCode": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          },
+          "claimType": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/claimType"
+          },
+          "statement": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/text"
+          },
+          "support": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/ids"
+          },
+          "counterevidence": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/ids"
+          },
+          "missingRequirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          },
+          "sourceIds": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/ids"
+          }
+        },
+        "required": [
+          "id",
+          "ruleId",
+          "claimCode",
+          "claimType",
+          "statement",
+          "support",
+          "counterevidence",
+          "missingRequirements",
+          "sourceIds"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 30
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "mode",
+    "workload",
+    "topology",
+    "status",
+    "pack",
+    "revision",
+    "createdAt",
+    "updatedAt",
+    "evidence",
+    "observations",
+    "findings"
+  ]
+}

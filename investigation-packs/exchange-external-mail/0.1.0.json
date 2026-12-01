@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "id": "exchange-external-mail",
+  "version": "0.1.0",
+  "workload": "exchange",
+  "sources": [
+    {
+      "id": "exchange-trace-doc",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-messagetracev2?view=exchange-ps",
+      "reviewedOn": "2026-12-01"
+    }
+  ],
+  "rules": [
+    {
+      "id": "scope-unknown",
+      "claim": {
+        "code": "scope-not-established",
+        "type": "insufficient_evidence",
+        "statement": "The supplied report does not establish the affected scope."
+      },
+      "requires": [
+        {
+          "kind": "operator_report",
+          "field": "/data/scopeKnown",
+          "equals": false
+        }
+      ],
+      "sameSample": false,
+      "sourceIds": [
+        "exchange-trace-doc"
+      ],
+      "missingRequirements": [
+        "Establish affected senders, recipients and incident interval."
+      ]
+    },
+    {
+      "id": "remote-boundary",
+      "claim": {
+        "code": "sample-remote-rejection",
+        "type": "observed_fact",
+        "statement": "The supplied NDR and trace record remote-boundary rejection for the matched sample; the underlying remote cause is not established."
+      },
+      "requires": [
+        {
+          "kind": "ndr",
+          "field": "/data/failureBoundary",
+          "equals": "remote"
+        },
+        {
+          "kind": "message_trace",
+          "field": "/data/failureBoundary",
+          "equals": "remote"
+        },
+        {
+          "kind": "message_trace",
+          "field": "/data/deliveryStatus",
+          "equals": "rejected"
+        }
+      ],
+      "sameSample": true,
+      "sourceIds": [
+        "exchange-trace-doc"
+      ],
+      "missingRequirements": [
+        "Obtain receiving-system evidence before attributing a remote policy or configuration cause."
+      ]
+    },
+    {
+      "id": "trace-empty",
+      "claim": {
+        "code": "trace-query-empty",
+        "type": "insufficient_evidence",
+        "statement": "The supplied trace query returned no rows within its recorded scope; this does not establish that the message was never sent."
+      },
+      "requires": [
+        {
+          "kind": "message_trace",
+          "field": "/status",
+          "equals": "empty"
+        }
+      ],
+      "sameSample": false,
+      "sourceIds": [
+        "exchange-trace-doc"
+      ],
+      "missingRequirements": [
+        "Verify the query interval, filters and relevant message path."
+      ]
+    },
+    {
+      "id": "trace-failed",
+      "claim": {
+        "code": "trace-not-obtained",
+        "type": "insufficient_evidence",
+        "statement": "The trace diagnostic failed; its failure provides no evidence about message delivery."
+      },
+      "requires": [
+        {
+          "kind": "message_trace",
+          "field": "/status",
+          "equals": "failed"
+        }
+      ],
+      "sameSample": false,
+      "sourceIds": [
+        "exchange-trace-doc"
+      ],
+      "missingRequirements": [
+        "Resolve the diagnostic failure or obtain equivalent authorized evidence."
+      ]
+    }
+  ]
+}

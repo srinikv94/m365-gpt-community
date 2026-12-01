@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "case-ex02",
+  "mode": "practice",
+  "workload": "exchange",
+  "topology": "cloud_only",
+  "status": "investigating",
+  "pack": {
+    "id": "exchange-external-mail",
+    "version": "0.1.0"
+  },
+  "revision": 1,
+  "createdAt": "2026-12-01T08:00:00Z",
+  "updatedAt": "2026-12-01T10:00:00Z",
+  "evidence": [
+    {
+      "schemaVersion": 1,
+      "id": "ndr-one",
+      "caseId": "case-ex02",
+      "kind": "ndr",
+      "status": "available",
+      "sampleId": "sample-one",
+      "source": {
+        "type": "synthetic_fixture",
+        "environment": "exchange_online",
+        "attribution": "artifact_record"
+      },
+      "observedAt": "2026-12-01T09:10:00Z",
+      "collectedAt": "2026-12-01T09:30:00Z",
+      "scope": {
+        "start": "2026-12-01T09:00:00Z",
+        "end": "2026-12-01T09:59:59Z",
+        "filters": [
+          "Synthetic sample only"
+        ],
+        "completeness": "complete"
+      },
+      "contentHash": "c5c8fcaba3c533abb97007a3d1b675be09c7401fbf69f1cd0b9c2ac5bbbc599d",
+      "error": null,
+      "data": {
+        "messageId": "synthetic-message-one",
+        "enhancedStatus": "5.7.1",
+        "generatingHost": "mx.partner.example",
+        "failureBoundary": "remote",
+        "excerpt": "Synthetic SMTP rejection. No real tenant data."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "trace-one",
+      "caseId": "case-ex02",
+      "kind": "message_trace",
+      "status": "available",
+      "sampleId": "sample-one",
+      "source": {
+        "type": "synthetic_fixture",
+        "environment": "exchange_online",
+        "attribution": "artifact_record"
+      },
+      "observedAt": "2026-12-01T09:10:00Z",
+      "collectedAt": "2026-12-01T09:30:00Z",
+      "scope": {
+        "start": "2026-12-01T09:00:00Z",
+        "end": "2026-12-01T09:59:59Z",
+        "filters": [
+          "Synthetic sample only"
+        ],
+        "completeness": "complete"
+      },
+      "contentHash": "c1d50615533d4a778dad7b1d9c4f8946f175e5ab76a8240e384fbaf62b0ef54c",
+      "error": null,
+      "data": {
+        "messageId": "synthetic-message-one",
+        "deliveryStatus": "rejected",
+        "failureBoundary": "remote"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "ndr-boundary",
+      "evidenceId": "ndr-one",
+      "field": "/data/failureBoundary",
+      "value": "remote",
+      "quality": "usable"
+    },
+    {
+      "id": "trace-boundary",
+      "evidenceId": "trace-one",
+      "field": "/data/failureBoundary",
+      "value": "remote",
+      "quality": "usable"
+    },
+    {
+      "id": "trace-delivery",
+      "evidenceId": "trace-one",
+      "field": "/data/deliveryStatus",
+      "value": "rejected",
+      "quality": "usable"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-one",
+      "ruleId": "remote-boundary",
+      "claimCode": "sample-remote-rejection",
+      "claimType": "observed_fact",
+      "statement": "The supplied NDR and trace record remote-boundary rejection for the matched sample; the underlying remote cause is not established.",
+      "support": [
+        "ndr-boundary",
+        "trace-boundary",
+        "trace-delivery"
+      ],
+      "counterevidence": [],
+      "missingRequirements": [
+        "Obtain receiving-system evidence before attributing a remote policy or configuration cause."
+      ],
+      "sourceIds": [
+        "exchange-trace-doc"
+      ]
+    }
+  ]
+}

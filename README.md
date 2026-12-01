@@ -50,11 +50,20 @@ Visit **http://127.0.0.1:8000/** or directly **http://127.0.0.1:8000/guided/**. 
 Requires Python 3.10+ (and Node.js for optional syntax checks).
 
 ```bash
+python -m pip install -r requirements-dev.txt
 python scripts/build_cases.py --check
 python -m unittest discover -s tests -v
+python scripts/validate_investigations.py
 python scripts/check_repo_safety.py
 node --check guided/engine.js
 ```
+
+The proposed investigation foundation adds versioned JSON contracts, synthetic
+Exchange fixtures and a validator for evidence-backed findings. It is not yet
+connected to the browser app and does not generate diagnoses or access a tenant.
+See [the contract guide](contracts/investigation/README.md) for scope and examples.
+The static app still requires no Python packages; the dependency above is for
+development validation. Tests run offline after dependencies are installed.
 
 To rebuild generated incident data after contributing a new case:
 

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:m365gpt:investigation:pack:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "id": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+    },
+    "version": {
+      "$ref": "urn:m365gpt:investigation:common:1#/$defs/version"
+    },
+    "workload": {
+      "const": "exchange"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:m365gpt:investigation:common:1#/$defs/source"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+          },
+          "claim": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "$ref": "urn:m365gpt:investigation:common:1#/$defs/id"
+              },
+              "type": {
+                "$ref": "urn:m365gpt:investigation:common:1#/$defs/claimType"
+              },
+              "statement": {
+                "$ref": "urn:m365gpt:investigation:common:1#/$defs/text"
+              }
+            },
+            "required": [
+              "code",
+              "type",
+              "statement"
+            ]
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "$ref": "urn:m365gpt:investigation:common:1#/$defs/kind"
+                },
+                "field": {
+                  "$ref": "urn:m365gpt:investigation:common:1#/$defs/field"
+                },
+                "equals": {
+                  "$ref": "urn:m365gpt:investigation:common:1#/$defs/primitive"
+                }
+              },
+              "required": [
+                "kind",
+                "field",
+                "equals"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "sameSample": {
+            "type": "boolean"
+          },
+          "sourceIds": {
+            "$ref": "urn:m365gpt:investigation:common:1#/$defs/ids"
+          },
+          "missingRequirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "requires",
+          "sameSample",
+          "sourceIds",
+          "missingRequirements"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 30
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "workload",
+    "sources",
+    "rules"
+  ]
+}

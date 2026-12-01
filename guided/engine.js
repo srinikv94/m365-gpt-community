@@ -6,7 +6,9 @@
   const h = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const priority = { 'Exchange & Hybrid': 0, 'Entra ID & Security': 1 };
   cases.sort((a,b) => (priority[a.track] ?? 2) - (priority[b.track] ?? 2));
-  const state = {selected: cases[0] || null, nodeId: cases[0]?.startNode, path: [], notes: ''};
+  let initial=cases[0]||null;
+  try { initial=cases.find(c=>c.id===decodeURIComponent(window.location?.hash?.slice(1)||''))||initial; } catch {}
+  const state = {selected: initial, nodeId: initial?.startNode, path: [], notes: ''};
   const list = items => `<ul>${items.map(x=>`<li>${h(x)}</li>`).join('')}</ul>`;
 
   function renderList() {

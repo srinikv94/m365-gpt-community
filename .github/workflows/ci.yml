@@ -17,6 +17,15 @@ jobs:
           python-version: '3.12'
       - name: Validate content and scenario generation
         run: python scripts/build_cases.py --check
+      - name: Require PowerShell and validate script syntax
+        shell: pwsh
+        run: |
+          $parseErrors = $null
+          $tokens = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'automation/mail-flow/Invoke-MailFlowInvestigation.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count) { throw 'Executable pack has PowerShell parse errors.' }
+      - name: Validate downloadable executable archive
+        run: python scripts/build_automation_pack.py --check
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
       - name: Check JavaScript syntax
@@ -24,6 +33,9 @@ jobs:
           node --check app.js
           node --check guided/engine.js
           node --check guided/cases.js
+          node --check library.js
+      - name: Test scenario library state and routing
+        run: node tests/test_library.mjs
       - name: Smoke-test guided scenario interactions (offline DOM harness)
         run: node tests/test_guided_engine.mjs
       - name: Check for accidentally committed secrets

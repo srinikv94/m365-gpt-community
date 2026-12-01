@@ -64,6 +64,31 @@ python scripts/build_cases.py
 
 ## Repository map
 
+### Scenario library and executable packs
+
+The proposed scenario-library interface unifies all existing playbooks and
+learning modules across the 22 catalog areas. It distinguishes authored material,
+planned coverage, command references and executable packs. A catalog listing is
+not a claim of complete production automation.
+
+The first [executable mail-flow pack](automation/mail-flow/README.md) adds a
+standalone PowerShell collector, fixture/live modes, tenant checks, unattended
+authentication paths, bounded retries and JSON/CSV/HTML/log/handoff output. It
+has offline and mocked-adapter tests; live-tenant verification is pending. Other
+scenarios retain their existing material and are not labeled as runnable packs.
+
+To rebuild its downloadable archive and run validation:
+
+```bash
+python scripts/build_automation_pack.py
+python -m unittest discover -s tests -v
+node tests/test_library.mjs
+```
+
+PowerShell 7.2+ is required for executable-pack tests and is required by CI.
+The browser does not execute PowerShell or connect to tenants. No deployment or
+tenant permission changes are made by opening the library.
+
 ```text
 m365-gpt-community/
 ├── index.html, app.js, styles.css, data.js     # Static academy / curated support finder

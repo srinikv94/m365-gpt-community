@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "startUtc": "2026-12-01T00:00:00Z",
+  "endUtc": "2026-12-02T00:00:00Z",
+  "records": [
+    {"Received":"2026-12-01T09:10:00Z","Status":"Failed","MessageTraceId":"synthetic-failed","SenderAddress":"alex@example.com","RecipientAddress":"support@partner.example"},
+    {"Received":"2026-12-01T10:20:00Z","Status":"Delivered","MessageTraceId":"synthetic-delivered","SenderAddress":"alex@example.com","RecipientAddress":"colleague@example.com"}
+  ]
+}
